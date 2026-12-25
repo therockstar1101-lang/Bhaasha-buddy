@@ -30,19 +30,21 @@ jobs:
       - name: Initialize & Sync Capacitor Android
         run: |
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
-            npx cap init "Bhaasha Buddy" "com.bhaashabuddy.app" --web-dir=www
+            npx cap init "Bhasha Buddy" "com.bhaashabuddy.app" --web-dir=www
           fi
           if [ ! -d android ]; then
             npx cap add android
           fi
-          
-          # Icon generate karne ke liye resources setup
+
+          mkdir -p resources
           if [ -f icon.png ]; then
-            mkdir -p resources
             cp icon.png resources/icon.png
             npx @capacitor/assets generate --android --iconBackgroundColor '#ffffff'
+          elif [ -f icon.png.png ]; then
+            cp icon.png.png resources/icon.png
+            npx @capacitor/assets generate --android --iconBackgroundColor '#ffffff'
           fi
-          
+
           npx cap sync android
 
       - name: Build debug APK
@@ -52,5 +54,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bhaasha-buddy-debug-apk
+          name: bhasha-buddy-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
