@@ -18,16 +18,16 @@ jobs:
         with:
           node-version: 20
 
-      - name: Setup Java (JDK 21)
+      - name: Setup Java (JDK 17)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 17
 
       - name: Install npm dependencies
         run: npm install
 
-      - name: Initialize & sync Capacitor Android
+      - name: Initialize & Sync Capacitor Android
         run: |
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
             npx cap init "Bhaasha Buddy" "com.bhaashabuddy.app" --web-dir=www
@@ -35,6 +35,14 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
           fi
+          
+          # Icon generate karne ke liye resources setup
+          if [ -f icon.png ]; then
+            mkdir -p resources
+            cp icon.png resources/icon.png
+            npx @capacitor/assets generate --android --iconBackgroundColor '#ffffff'
+          fi
+          
           npx cap sync android
 
       - name: Build debug APK
